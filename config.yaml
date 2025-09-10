@@ -1,0 +1,53 @@
+# config.yaml
+fetch:
+  # ----- MODE & FENÊTRE -----
+  mode: "top-broadcasters"   # "game" | "top-games" | "top-broadcasters"
+  window: "48h"
+
+  # ----- CIBLAGE STREAMERS (collecte directe par diffuseur si non vide) -----
+  streamers_only: "kamet0,squeezie,gotaga,zerator,domingo,antoinedaniel,locklear,chowh1,etoiles,maghla,wankilstudio"
+
+  # ----- FILTRES DE BASE -----
+  min_views: 0               # garder tout, on triera par vues
+  min_duration: 6            # en secondes
+  max_duration: 120
+  banned: ""                 # mots à bannir dans les titres (CSV) ex: "giveaway,rediff"
+
+  # Langue (laisser vide = ne pas filtrer)
+  language_clip: ""          # ex: "fr" pour ne garder que les clips étiquetés FR
+  language_channel: ""       # ex: "fr" (si la chaîne n’a pas de langue, on n’exclut pas)
+
+  # ----- FILTRES AVANCÉS (optionnels) -----
+  min_vph: 0.0               # vues/heure min (0 = désactivé)
+  require_words_any: ""      # ex: "ace,clutch,top 1"
+  require_words_all: ""      # ex: "finale,worlds"
+  banned_regex: ""           # ex: "^\s*vod" (regex pour exclure)
+  require_regex: ""          # ex: "(gg|ace)" (regex obligatoire)
+
+  # ----- TRI / POOL / SÉLECTION -----
+  sort: "views"              # "score" | "views" | "recent"
+  pool_cap: 10000            # combien de clips max à collecter dans le pool
+  min_total_duration: 480    # viser ≥ 8 minutes
+  limit: 80                  # cible de clips (peut dépasser si hard_limit=false pour atteindre la durée)
+  max_per_streamer: 3        # diversité (0 = illimité)
+  dedupe_window: 30          # fusion des clips d'une même séquence (s)
+  hard_limit: false          # ne pas dépasser "limit" même si durée pas atteinte
+
+  # ----- TOP-BROADCASTERS (non utilisé si streamers_only est rempli) -----
+  top_broadcasters: 20
+  broadcaster_min_clips: 1
+  include_games: ""          # ex: "Just Chatting,VALORANT" (aide la découverte si pas de streamers_only)
+
+  # ----- FICHIERS / AUDIO -----
+  require_audio: false       # true => ignore les clips sans piste audio (ffprobe recommandé)
+  filename_pattern: "{broadcaster}_{action}_{cid}.mp4"
+
+  # ----- BANNIS -----
+  ban_streamers: ""          # noms/IDs à exclure (CSV)
+
+  # ----- TÉLÉCHARGEMENT -----
+  video_quality: ""          # ""=best ; ex: "720p" ou "1080p"
+  download_retries: 3
+
+  # ----- LOGS -----
+  verbose: false
